@@ -46,6 +46,9 @@ class AIError(Exception):
     """Base error for AI calls. str(e) is a short, user-safe reason."""
 
 
+NOT_CONFIGURED_MESSAGE = "AI is not configured (NVIDIA_API_KEY is not set)"
+
+
 class AINotConfiguredError(AIError):
     """Raised when NVIDIA_API_KEY is missing."""
 
@@ -61,6 +64,11 @@ def _api_key() -> Optional[str]:
     if not key or key == PLACEHOLDER_KEY:
         return None
     return key
+
+
+def ai_configured() -> bool:
+    """True when an NVIDIA key is set, so optional AI steps (fact extraction) can run."""
+    return _api_key() is not None
 
 
 def get_model_name() -> str:
@@ -83,7 +91,7 @@ def get_client() -> httpx.Client:
     global _client
     key = _api_key()
     if not key:
-        raise AINotConfiguredError("AI is not configured (NVIDIA_API_KEY is not set)")
+        raise AINotConfiguredError(NOT_CONFIGURED_MESSAGE)
     with _client_lock:
         if _client is None:
             _client = httpx.Client(

@@ -47,9 +47,11 @@ def sweep_interrupted_uploads():
     # Files left in "processing" by a restart would otherwise spin forever
     from app.models.database import SessionLocal
     from app.api.library import sweep_stuck_processing
+    from app.api.upload import clear_not_configured_failures
     db = SessionLocal()
     try:
         sweep_stuck_processing(db)
+        clear_not_configured_failures(db)
     except Exception as e:
         print(f"WARNING: stuck-processing sweep failed: {e}")
     finally:
