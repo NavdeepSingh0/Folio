@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from ..models.database import get_db
 from ..models import schema, pydantic_schemas
 from ..services.document_parser import extract_text_from_file, DocumentParseError, SUPPORTED_EXTENSIONS
-from ..services.ai_pipeline import extract_facts, AIError
+from ..services.ai_pipeline import extract_facts, ai_configured, AIError, NOT_CONFIGURED_MESSAGE
 from ..services.image_extraction import extract_inline_images
 from .library import get_current_user_id
 
@@ -27,6 +27,19 @@ MAX_STATUS_REASON_LEN = 120
 def failed_status(reason: str) -> str:
     """Status string for a failed file: 'failed: <short reason>'."""
     return f"failed: {reason[:MAX_STATUS_REASON_LEN]}"
+
+
+def clear_not_configured_failures(db: Session) -> int:
+    """Marks files that failed only because no AI key was set as complete.
+
+    Their text was stored at upload; only the optional fact extraction was skipped.
+    """
+    count = db.query(schema.File).filter(
+        schema.File.status == failed_status(NOT_CONFIGURED_MESSAGE)
+    ).update({"status": "complete"}, synchronize_session=False)
+    if count:
+        db.commit()
+    return count
 
 
 def sanitize_filename(filename: str) -> str:
@@ -127,6 +140,10 @@ def upload_file(
 
     if status == "processing" and not (raw_text or "").strip():
         # Nothing to extract facts from (e.g. images or empty documents)
+        status = "complete"
+
+    if status == "processing" and not ai_configured():
+        # Fact extraction is optional: without an AI key the note is still fully readable
         status = "complete"
 
     db_file = schema.File(
