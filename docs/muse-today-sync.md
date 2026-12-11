@@ -9,7 +9,7 @@ Today's List stays the source of truth; Folio holds a copy plus the changes I ma
 
 ## Each sync run, in this order
 
-1. `GET /api/today/changes` returns `{today, changes: [...]}`, oldest first.
+1. `GET /api/today/changes` returns `{today, changes: [...]}`, already in the order to apply them.
 2. Apply each change to the space, in order. **Do this before `get-today`**: if the new day is not generated yet, a task you tick first will not be carried over.
 
    | `type` | What to do |
@@ -40,7 +40,3 @@ If you changed anything here, call `get-today` again before step 4.
 
 - Before each nudge: 8:21, 11:21, 14:21, 17:21 and 20:21 (Asia/Kolkata).
 - Also about 5:30 am, so the list is on my phone before the 6:00 am gym, and about 11:30 pm, so evening ticks are not left over.
-
-## Please tell me
-
-- Do `toggle-task` or `add-task` generate a new day by themselves? Step 2 assumes only `get-today` does.

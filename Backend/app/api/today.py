@@ -87,7 +87,7 @@ def replace_today(push: TodayPush, user_id: int = Depends(get_muse_user_id), db:
 
 @router.get("/changes")
 def read_changes(user_id: int = Depends(get_muse_user_id), db: Session = Depends(get_db)):
-    """Muse: the changes made in Folio that the space has not applied yet, oldest first."""
+    """Muse: the changes made in Folio that the space has not applied yet. Apply them in the order given."""
     return today_service.list_changes(db, user_id)
 
 

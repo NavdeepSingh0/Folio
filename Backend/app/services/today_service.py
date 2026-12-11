@@ -196,7 +196,7 @@ def add_change(db: Session, user_id: int, request: TodayChangeRequest) -> None:
 
 
 def list_changes(db: Session, user_id: int) -> dict:
-    """What Muse still has to apply, oldest first."""
+    """What Muse still has to apply, in the order to apply it."""
     today = today_ist()
     pending = _pending(db, user_id)
     ticked = {
@@ -227,6 +227,9 @@ def list_changes(db: Session, user_id: int) -> dict:
             **payload,
         })
     db.commit()
+    # Adding a task can make Muse generate the new day, carrying over anything not yet ticked.
+    # So changes to existing tasks go first; the rest keep their order, after what they depend on.
+    changes.sort(key=lambda c: c["type"] in CREATING_TYPES or c["addChangeId"] is not None)
     return {"today": today, "changes": changes}
 
 
