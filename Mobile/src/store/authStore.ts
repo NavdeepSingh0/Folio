@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { supabase } from '../supabase';
 import { Session, User } from '@supabase/supabase-js';
+import { clearTodayWidget } from '../services/todayWidget';
 
 interface AuthState {
   session: Session | null;
@@ -29,7 +30,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
     
     authSubscription?.unsubscribe();
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') clearTodayWidget();
       set({ session, user: session?.user || null });
     });
     authSubscription = data.subscription;

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/background"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/today_widget_bg"
+  android:orientation="vertical"
+  android:paddingTop="16dp"
+  android:paddingStart="12dp"
+  android:paddingEnd="12dp"
+  android:paddingBottom="12dp">
+
+  <include layout="@layout/today_part_head" />
+
+  <LinearLayout
+    android:id="@+id/today_rows"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginTop="8dp"
+    android:layout_weight="1"
+    android:orientation="vertical" />
+
+  <include layout="@layout/today_part_footer" />
+</LinearLayout>

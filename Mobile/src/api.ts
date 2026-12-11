@@ -1,4 +1,4 @@
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://folio-g049.onrender.com/api";
+export const BASE_URL = process.env.EXPO_PUBLIC_API_URL || "https://folio-g049.onrender.com/api";
 import { useAuthStore } from './store/authStore';
 
 async function apiFetch(url: string, options: RequestInit = {}) {
@@ -36,6 +36,10 @@ export function startServerKeepalive(): () => void {
 
 
 export const api = {
+  // --- Today's List ---
+  createTodayToken: (): Promise<{ token: string }> =>
+    apiFetch(`${BASE_URL}/today/tokens`, { method: 'POST' }).then(res => res.json()),
+
   // --- Folders ---
   getFolders: () => apiFetch(`${BASE_URL}/folders`).then(res => res.json()),
   createFolder: (name: string, color?: string) => 

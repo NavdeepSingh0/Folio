@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical">
+
+  <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="1px"
+    android:background="@color/today_border" />
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+      android:id="@+id/today_row_tick"
+      android:layout_width="32dp"
+      android:layout_height="wrap_content"
+      android:paddingTop="10dp"
+      android:paddingBottom="10dp">
+
+      <FrameLayout
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:background="@drawable/today_box" />
+    </FrameLayout>
+
+    <FrameLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1">
+
+      <ImageView
+        android:id="@+id/today_row_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:tint="@color/today_text" />
+    </FrameLayout>
+
+    <ImageView
+      android:id="@+id/today_row_time"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="8dp"
+      android:tint="@color/today_dim" />
+  </LinearLayout>
+</LinearLayout>

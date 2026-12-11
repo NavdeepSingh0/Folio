@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical">
+
+  <RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+      android:id="@+id/today_date"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_alignParentStart="true"
+      android:tint="@color/today_dim" />
+
+    <ImageView
+      android:id="@+id/today_count"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_alignParentEnd="true"
+      android:tint="@color/today_dim" />
+  </RelativeLayout>
+
+  <LinearLayout
+    android:id="@+id/today_tally"
+    android:layout_width="match_parent"
+    android:layout_height="5dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="-4dp"
+    android:orientation="horizontal" />
+
+  <LinearLayout
+    android:id="@+id/today_next"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+      android:id="@+id/today_next_tick"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingTop="6dp"
+      android:paddingBottom="6dp"
+      android:paddingEnd="16dp">
+
+      <FrameLayout
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/today_box_next" />
+
+      <ImageView
+        android:id="@+id/today_next_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:tint="@color/today_dim" />
+    </LinearLayout>
+
+    <FrameLayout
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content">
+
+      <ImageView
+        android:id="@+id/today_next_highlight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:tint="@color/today_highlight" />
+
+      <ImageView
+        android:id="@+id/today_next_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:tint="@color/today_highlight_ink" />
+    </FrameLayout>
+  </LinearLayout>
+
+  <ImageView
+    android:id="@+id/today_message"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:tint="@color/today_text"
+    android:visibility="gone" />
+</LinearLayout>

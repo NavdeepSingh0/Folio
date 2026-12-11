@@ -8,11 +8,14 @@ from app.api.library import router as library_router
 from app.api.upload import router as upload_router
 from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
+from app.api.today import router as today_router
 from app.models.database import engine, Base
 from app.models import schema
+from app.models.today_schema import enable_row_level_security
 
 # Create tables in the database (will not overwrite existing tables)
 Base.metadata.create_all(bind=engine)
+enable_row_level_security(engine)
 
 app = FastAPI(title="Folio Backend API")
 
@@ -41,6 +44,7 @@ app.include_router(library_router)
 app.include_router(upload_router)
 app.include_router(auth_router)
 app.include_router(chat_router)
+app.include_router(today_router)
 
 @app.on_event("startup")
 def sweep_interrupted_uploads():

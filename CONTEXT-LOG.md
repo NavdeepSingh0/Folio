@@ -324,3 +324,15 @@ What was built: MobileMarkdown's WebView page now gives headings GitHub-style id
 Key decisions made: Done inside the page script in MobileMarkdown.tsx, so no new dependency and no change to the bundled marked/hljs assets. Verified by rendering the real generated page in Chromium (both a Java and an OS note): all 54 TOC links scroll their heading to the top.
 Blockers encountered: Mobile `npm ci` fails on a peer-dependency conflict in this environment, so `tsc` could not be run for the Mobile app and the change was not tried on a device.
 Next slice: Mobile load time: bundle KaTeX and github-markdown CSS (still CDN), show stale cached lists immediately, and stop the note reader waiting on the full file list
+
+[2026-12-11 20:01] NON-SLICE: Today's List widget and screen (mobile)
+What was built: Android home-screen widget and /today screen (local Expo module Mobile/modules/today-widget, Kotlin) plus a /api/today sync API. Muse setup note in docs/muse-today-sync.md.
+Key decisions made: Muse cannot be called from outside, so it stays source of truth and polls Folio (custom connector, API key) before each nudge; the widget uses its own scoped token, never the Supabase session. .easignore now anchors /android/ so module sources reach EAS.
+Blockers encountered: Emulator would not boot (one hang, one crash, exit 139), so the widget and screen have not been seen running; full app build not run.
+Next slice: On-device check of widget and screen
+
+[2026-12-11 20:30] NON-SLICE: Today sync follow-up
+What was built: Fixed widget and "This week" row layout bugs; fixed leftover-from-yesterday changes (late adds, late commitment ticks) using Muse's carry-over rules.
+Key decisions made: Muse applies Folio's changes before get-today, so ticked tasks are not carried over.
+Blockers encountered: API not deployed yet (uncommitted).
+Next slice: Deploy, connect Muse, on-device check

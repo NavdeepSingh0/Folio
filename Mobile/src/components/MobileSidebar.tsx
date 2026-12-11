@@ -10,7 +10,7 @@ import Animated, {
   FadeIn,
   FadeOut
 } from 'react-native-reanimated';
-import { Menu, Search, Folder, FileText, Clock, Settings, ChevronDown, ChevronRight, BookOpen } from 'lucide-react-native';
+import { Menu, Search, Folder, FileText, Clock, Settings, ChevronDown, ChevronRight, BookOpen, ListChecks } from 'lucide-react-native';
 import { api } from '../api';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -112,6 +112,13 @@ export default function MobileSidebar() {
 
           <ScrollView className="flex-1 p-4" showsVerticalScrollIndicator={false}>
             
+            <TouchableOpacity
+              className="flex-row items-center py-2.5 px-2 rounded-lg gap-3 mb-4"
+              onPress={() => { toggleSidebar(); router.push('/today'); }}
+            >
+              <ListChecks size={20} color={iconColor} />
+              <Text className="text-foreground text-[15px] font-medium flex-1">Today's List</Text>
+            </TouchableOpacity>
 
             {/* Recent Notes */}
             <View className="mb-6">

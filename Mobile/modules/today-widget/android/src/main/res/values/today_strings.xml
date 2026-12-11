@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="today_widget_name">Today\'s List</string>
+  <string name="today_widget_description">Today\'s tasks. Tick them off from your home screen.</string>
+</resources>

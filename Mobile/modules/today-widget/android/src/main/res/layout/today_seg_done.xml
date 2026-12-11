@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="0dp"
+  android:layout_height="5dp"
+  android:layout_marginEnd="4dp"
+  android:layout_weight="1"
+  android:background="@drawable/today_seg_done" />

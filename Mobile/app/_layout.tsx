@@ -24,6 +24,7 @@ import { useThemeStore } from '../src/store/themeStore';
 import { useAuthStore } from '../src/store/authStore';
 import AnimatedSplashScreen from '../src/components/AnimatedSplashScreen';
 import { setupLocalNotifications } from '../src/services/notifications';
+import { connectTodayWidget } from '../src/services/todayWidget';
 
 const lightTheme = vars({
   '--color-background': '#FAFAFC',
@@ -76,6 +77,7 @@ export default function Layout() {
   const userId = useAuthStore(s => s.user?.id);
   useEffect(() => {
     if (!userId) return;
+    connectTodayWidget(userId).catch(e => console.warn('Widget setup failed:', e));
     let stop: (() => void) | null = AppState.currentState === 'active' ? startServerKeepalive() : null;
     const sub = AppState.addEventListener('change', state => {
       if (state === 'active') {
