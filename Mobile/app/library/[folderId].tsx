@@ -30,6 +30,15 @@ export default function FolderScreen() {
     const cacheKeyFiles = `folder_files_${folderId}`;
     const cacheKeyFolders = `library_folders`;
 
+    // Show the last saved copy at once; the fresh one replaces it when the server answers
+    const savedFiles = cache.getOfflineFallback<any[]>(cacheKeyFiles);
+    const savedFolders = cache.getOfflineFallback<any[]>(cacheKeyFolders);
+    if (savedFiles) {
+      setFiles(savedFiles);
+      setFolder(savedFolders?.find((f: any) => f.id.toString() === folderId) ?? null);
+      setLoading(false);
+    }
+
     try {
       const [foldersData, filesData] = await Promise.all([
         api.getFolders(),

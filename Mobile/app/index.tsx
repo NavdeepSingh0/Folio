@@ -59,6 +59,15 @@ export default function HomeScreen() {
         setLoading(false);
         return;
       }
+      // An older copy beats a loading skeleton while a sleeping server wakes up
+      const stale = cache.getOfflineFallback<any>(cacheKey);
+      if (stale) {
+        setPinnedFolders(stale.pinned);
+        setRecentFiles(stale.recent);
+        setAllFolders(stale.folders || []);
+        setAllFiles(stale.files || []);
+        setLoading(false);
+      }
     }
 
     try {

@@ -52,6 +52,9 @@ export default function LibraryScreen() {
     if (!forceRefresh) {
       const cached = cache.get<any[]>(key);
       if (cached) { setFolders(cached); setLoading(false); return; }
+      // An older copy beats a loading skeleton while a sleeping server wakes up
+      const stale = cache.getOfflineFallback<any[]>(key);
+      if (stale) { setFolders(stale); setLoading(false); }
     }
     try {
       const data = await api.getFolders();
