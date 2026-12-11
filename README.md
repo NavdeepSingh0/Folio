@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="200 alt="Folio" src="https://github.com/user-attachments/assets/6c34e1b7-8893-402e-ab9d-94a122e13e66" />
+  <img width="500" alt="folio poster" src="https://github.com/user-attachments/assets/8924b21e-9de7-46a8-a1b4-216ce0626b3b" />
   <h1>Folio</h1>
   <p><strong>Cross-Platform Study Companion</strong></p>
 </div>
@@ -51,6 +51,14 @@ Mobile only:
 
 - An offline cache backed by `react-native-mmkv` (`Mobile/src/cache.ts`). Notes you've opened before load instantly and stay readable without a connection.
 - Notes render in a WebView, and the theme is stored on the device.
+
+## Demo Video
+
+
+https://github.com/user-attachments/assets/46d884b1-4716-4b2a-9d00-e089b9ee80a3
+
+
+
 
 ## Architecture
 
