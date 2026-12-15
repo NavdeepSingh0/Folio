@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "(non-blocking, likely) ChatBottomSheet chatHistory is not keyed by fileId; transcript from a previous note persists while the backend session switches. Key the history per file or reset it on fileId change.",
+    "(non-blocking, confirmed) Manual on-device QA is still outstanding: chat follow-up context, real upload, Android folder create, note delete, and a reader with more than 100 files."
+  ],
+  "reviewDoc": "c:/Projects/Hackathon/Folio/.agents/tasks/phase-4-review.md"
+}

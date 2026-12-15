@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Non-blocking: the web buffer keeps data URIs after a save because PUT returns a summary, so legacy notes re-send base64 on every save (the server dedupes, so storage is not duplicated).",
+    "Minor: data:image/jpg URIs are stored with the non-standard content type image/jpg; normalize it to image/jpeg.",
+    "Minor: store_attachment commits per image before update_file's own commit; if that commit fails, orphan rows/objects remain (a re-save dedupes them)."
+  ],
+  "reviewDoc": "c:/Projects/Hackathon/Folio/.agents/tasks/phase-3-review.md"
+}

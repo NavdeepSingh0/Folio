@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Non-blocking (likely): MobileMarkdown handleLoadEnd re-applies the mount-time initialScrollY after the reload a theme change triggers. Consider reading useScrollStore.getState().positions[id] at load time.",
+    "Cosmetic (confirmed): stale 'Cards (and their WebViews)' comment in NoteStackViewer.tsx."
+  ],
+  "reviewDoc": "c:/Projects/Hackathon/Folio/.agents/tasks/phase-1-review.md"
+}

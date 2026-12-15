@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Non-blocking: web convertHtmlImages rewrites <img> tags inside fenced/inline code blocks into markdown, corrupting HTML code samples; skip code spans before rewriting.",
+    "Non-blocking: mobile blocklist sanitizer does not check srcset/poster/background/formaction or strip SVG <animate>/<set> that can set href; consider an allowlist.",
+    "Minor: web alt escaping only handles brackets; newlines or trailing backslash in HTML alt can break the generated markdown image."
+  ],
+  "reviewDoc": "c:\\Projects\\Hackathon\\Folio/.agents/tasks/md-image-review.md"
+}

@@ -1,0 +1,10 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Non-blocking: stuck-processing sweep runs an unindexed UPDATE on every list/GET and keys on created_at; long uploads (>15 min) get marked failed.",
+    "Non-blocking: partial PDF cache file from a killed download is reused; download to temp path and rename on success.",
+    "Non-blocking: 409 -> Cancel leaves 'Note changed on server' status without a timeout.",
+    "Non-blocking: manual two-tab/fast-switch QA outstanding; do not stage .pyc or tsconfig.app.tsbuildinfo."
+  ],
+  "reviewDoc": "c:/Projects/Hackathon/Folio/.agents/tasks/phase-7-review.md"
+}
